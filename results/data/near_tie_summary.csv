@@ -1,0 +1,2 @@
+candidate_count,max_score_abs_err,mean_score_abs_err,spearman,kendall_tau,top1_match,top3_overlap
+16,6.4076603638607565e-06,3.6426376245346503e-06,1.0,1.0,1,3

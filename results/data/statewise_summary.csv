@@ -1,0 +1,2 @@
+target_gate,batched_method,mean_fidelity_abs_err,max_fidelity_abs_err,mean_leakage_abs_err,max_leakage_abs_err,reference_overall_score,batched_overall_score
+cnot,block_expm,1.918288781409677e-05,5.5208386740335236e-05,5.673789712865338e-06,2.335264215502786e-05,0.44877311207728177,0.44876990919245563

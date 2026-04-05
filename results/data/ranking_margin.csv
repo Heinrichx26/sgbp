@@ -1,0 +1,2 @@
+target_gate,batched_method,candidate_count,min_reference_score_gap,max_evaluator_discrepancy,margin_ratio,exact_order_condition
+cnot,block_krylov_recycling,16,0.00034897408840506294,6.4076603638607565e-06,27.231006996974973,1

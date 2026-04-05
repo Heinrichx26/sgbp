@@ -1,0 +1,13 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & Time (s) & Speedup & RSS (MB) & Abs. err. & Mean basis & Recycle \\
+\midrule
+mesolve serial & 39.1649 & 1 & 200.988 & 0 & 0 & 0 \\
+mesolve mp (8) & 13.7468 & 2.84902 & 1769.28 & 0 & 0 & 0 \\
+sparse fresh & 8.73972 & 4.48125 & \textbf{201.715} & 3.76904e-06 & 0 & 0 \\
+sparse preasm. & 8.00396 & 4.89319 & 204.102 & 3.76904e-06 & 0 & 0 \\
+block expm & \textbf{1.60471} & \textbf{24.4062} & 204.453 & 3.76904e-06 & 0 & 0 \\
+block Krylov & 5.47749 & 7.15016 & 214.801 & 3.76904e-06 & 80.6167 & 0 \\
+block Krylov + recycle & 5.7449 & 6.81733 & 215.348 & \textbf{3.76903e-06} & 80.6958 & \textbf{0.995833} \\
+\bottomrule
+\end{tabular}

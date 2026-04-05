@@ -1,0 +1,67 @@
+{
+  "python": "3.10.10 (tags/v3.10.10:aad5f6a, Feb 7 2023, 17:20:36) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "numpy": "2.2.6",
+  "scipy": "1.13.1",
+  "qutip": "5.2.1",
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 16,
+      "prefix": "libscipy_openblas",
+      "library_path_public": "omitted in public release",
+      "version": "0.3.29",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 16,
+      "prefix": "libopenblas",
+      "library_path_public": "omitted in public release",
+      "version": "0.3.27",
+      "threading_layer": "pthreads",
+      "architecture": "Cooperlake"
+    }
+  ],
+  "env_threads": {
+    "OMP_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null,
+    "NUMEXPR_NUM_THREADS": null
+  },
+  "cpu_logical": 16,
+  "cpu_physical": 8,
+  "reference_parallel_workers": 8,
+  "reference_pulse": "src/assets/reference_pulse.npy",
+  "results_dir": "results/",
+  "random_seeds": {
+    "representative_base": 1000,
+    "ablation": 2026,
+    "m_scaling_base": 8100,
+    "s_scaling_base": 9100,
+    "n_scaling_base": 10100,
+    "truncation_base": 11100,
+    "scenario_base": 12100,
+    "near_tie_base": 13100,
+    "optimization_base": 14001
+  },
+  "krylov": {
+    "rtol": 1e-09,
+    "atol": 1e-11,
+    "max_basis_dim": 96,
+    "max_expansions": 8,
+    "max_restarts": 8,
+    "recycle_dim": 24,
+    "recycle_shift_tol": 0.08,
+    "structure_guard_trace_tol": 0.0005,
+    "structure_guard_neg_tol": 0.0001,
+    "restart_policy": "adaptive substepping after max basis dimension",
+    "matrix_balancing": false
+  },
+  "memory_measurement": "Peak RSS sampled every 10 ms via psutil over the parent process and recursive child processes.",
+  "blas_backend_note": "Threadpool metadata is preserved while local absolute library paths are omitted in the public release.",
+  "source_snapshot_sha256": "f57ccdf3925e68ff5b9782ef2b1396fc0fbfd26d8bfdacf11c86fb2dd0d1de1b"
+}
