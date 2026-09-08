@@ -51,7 +51,9 @@ from state_library import build_shared_generator_probe_states
 
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_RESULTS = ROOT.parent / "results"
+DEFAULT_RESULTS = Path(
+    os.environ.get("JCP_RESULTS_DIR", str(ROOT.parent / "results"))
+).resolve()
 DEFAULT_PULSE = ROOT / "assets" / "reference_pulse.npy"
 DEFAULT_TOTAL_TIME_NS = 150.0
 
@@ -1930,27 +1932,6 @@ def write_paper_tables(
     )
 
 
-def run_smoke() -> None:
-    results_dir = ensure_dir(DEFAULT_RESULTS)
-    pulse = resample_pulse(load_reference_pulse(DEFAULT_PULSE), 40)
-    ref_grader, fast_grader, _ = build_graders(n_steps=40, n_shots=1, nq_levels=3)
-    reference_metrics, _ = evaluate_reference_with_memory(ref_grader, pulse, n_shots=1, seed=7)
-    fast_metrics, _ = evaluate_batched_with_memory(
-        fast_grader,
-        pulse,
-        n_shots=1,
-        seed=7,
-        method="block_krylov_recycling",
-    )
-    payload = {
-        "reference": reference_metrics,
-        "block_krylov_recycling": fast_metrics,
-        "diff": metric_differences(reference_metrics, fast_metrics, KEY_METRICS),
-    }
-    dump_json(results_dir / "smoke_metrics.json", make_serializable(payload))
-    print(f"Smoke run completed. Results written to {results_dir}")
-
-
 def run_paper() -> None:
     results_dir = ensure_dir(DEFAULT_RESULTS)
     data_dir = ensure_dir(results_dir / "data")
@@ -2148,12 +2129,10 @@ def run_optimization_grid_mode() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the block Krylov paper benchmark suite.")
-    parser.add_argument("--mode", choices=["smoke", "paper", "nq4-probe", "optimization-grid"], default="paper")
+    parser.add_argument("--mode", choices=["paper", "nq4-probe", "optimization-grid"], default="paper")
     args = parser.parse_args()
 
-    if args.mode == "smoke":
-        run_smoke()
-    elif args.mode == "nq4-probe":
+    if args.mode == "nq4-probe":
         run_nq4_probe()
     elif args.mode == "optimization-grid":
         run_optimization_grid_mode()

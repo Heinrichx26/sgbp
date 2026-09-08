@@ -1,23 +1,31 @@
 artifact_id,output,source_data,script
 fig:accuracy_parity,figures/accuracy_parity.png,data/accuracy_suite.csv,src/run_paper_suite.py
-fig:statewise_detail,figures/statewise_detail.png,data/statewise_detail.csv,src/run_paper_suite.py
-fig:error_transport,figures/error_transport.png,data/error_transport_local.csv;data/error_transport_summary.csv,src/run_paper_suite.py
 fig:baseline_ablation,figures/baseline_ablation.png,data/baseline_ablation.csv,src/run_paper_suite.py
+fig:error_transport,figures/error_transport.png,data/error_transport_local.csv,src/run_paper_suite.py
 fig:scaling_panels,figures/scaling_panels.png,data/m_scaling.csv;data/s_scaling.csv;data/n_scaling.csv;data/truncation_scaling.csv,src/run_paper_suite.py
-fig:regime_map,figures/regime_map.png,data/regime_map.csv;data/nq4_rmax_probe.csv,src/run_paper_suite.py
+fig:near_tie,figures/near_tie_ranking.png,data/near_tie_suite.csv,src/run_paper_suite.py
+fig:optimization_curve,figures/optimization_curve.png,data/optimization_history.csv,src/run_paper_suite.py
 fig:param_sensitivity,figures/parameter_sensitivity.png,data/parameter_sensitivity.csv,src/run_paper_suite.py
-fig:near_tie,figures/near_tie_ranking.png,data/near_tie_suite.csv;data/near_tie_summary.csv,src/run_paper_suite.py
-fig:optimization_curve,figures/optimization_curve.png,data/optimization_history.csv;data/optimization_budget.csv,src/run_paper_suite.py
+fig:regime_map,figures/regime_map.png,data/regime_map.csv,src/run_paper_suite.py
+fig:cz_accuracy,figures/cz_accuracy_parity.png,data/cz_accuracy_suite.csv,src/run_paper_suite.py
+fig:cz_ablation,figures/cz_baseline_ablation.png,data/cz_ablation.csv,src/run_paper_suite.py
+fig:cz_near_tie,figures/cz_near_tie_ranking.png,data/cz_near_tie_suite.csv,src/run_paper_suite.py
+fig:cz_optimization,figures/cz_optimization_curve.png,data/cz_optimization_history.csv,src/run_paper_suite.py
 tab:accuracy_suite,tables/paper_accuracy_summary.tex,data/accuracy_suite.csv,src/run_paper_suite.py
 tab:statewise_detail,tables/paper_statewise_summary.tex,data/statewise_summary.csv,src/run_paper_suite.py
-tab:error_transport,tables/paper_error_transport_summary.tex,data/error_transport_summary.csv,src/run_paper_suite.py
 tab:ablation_summary,tables/paper_ablation_summary.tex,data/baseline_ablation.csv,src/run_paper_suite.py
-tab:nq4_probe,tables/paper_nq4_rmax_probe.tex,data/nq4_rmax_probe.csv,src/run_paper_suite.py
-tab:param_sensitivity,tables/paper_parameter_sensitivity.tex,data/parameter_sensitivity.csv,src/run_paper_suite.py
-tab:scenario_summary,tables/paper_scenario_summary.tex,data/scenario_suite.csv,src/run_paper_suite.py
-tab:cz_transfer,tables/paper_cz_transfer_summary.tex,data/cz_accuracy_suite.csv;data/cz_ablation_compact.csv;data/cz_near_tie_summary.csv;data/cz_objective_sensitivity.csv;data/cz_ranking_margin.csv;data/cz_optimization_budget.csv,src/run_paper_suite.py
+tab:error_transport,tables/paper_error_transport_summary.tex,data/error_transport_summary.csv,src/run_paper_suite.py
 tab:near_tie_summary,tables/paper_near_tie_summary.tex,data/near_tie_summary.csv,src/run_paper_suite.py
 tab:objective_sensitivity,tables/paper_objective_sensitivity.tex,data/objective_sensitivity.csv,src/run_paper_suite.py
 tab:ranking_margin,tables/paper_ranking_margin.tex,data/ranking_margin.csv,src/run_paper_suite.py
-tab:optimization_budget,tables/paper_optimization_budget_summary.tex,data/optimization_budget.csv,src/run_paper_suite.py
 tab:optimization_budget_grid,tables/paper_optimization_budget_grid.tex,data/optimization_budget_grid_summary.csv,src/run_paper_suite.py
+tab:param_sensitivity,tables/paper_parameter_sensitivity.tex,data/parameter_sensitivity.csv,src/run_paper_suite.py
+tab:cz_accuracy,tables/paper_cz_accuracy_summary.tex,data/cz_accuracy_suite.csv,src/run_paper_suite.py
+tab:cz_transfer,tables/paper_cz_transfer_summary.tex,data/cz_accuracy_suite.csv;data/cz_ablation_compact.csv;data/cz_near_tie_summary.csv;data/cz_objective_sensitivity.csv;data/cz_ranking_margin.csv;data/cz_optimization_budget.csv,src/run_paper_suite.py
+tab:cz_near_tie,tables/paper_cz_near_tie_summary.tex,data/cz_near_tie_summary.csv,src/run_paper_suite.py
+tab:cz_optimization,tables/paper_cz_optimization_budget_summary.tex,data/cz_optimization_budget.csv,src/run_paper_suite.py
+tab:r1_noise,tables/paper_r1_noise_summary.tex,data/r1_noise.csv,src/r1_experiments.py --mode noise
+tab:r1_s32,tables/paper_r1_s32_summary.tex,data/r1_s32.csv,src/r1_experiments.py --mode s32
+tab:r1_guard,tables/paper_r1_guard_summary.tex,data/r1_guard.csv,src/r1_experiments.py --mode guard
+tab:r1_memory,tables/paper_r1_memory_summary.tex,data/r1_memory.csv,src/r1_experiments.py --mode memory
+tab:r1_threads,tables/paper_r1_threads_summary.tex,data/r1_threads.csv,src/r1_experiments.py --mode threads

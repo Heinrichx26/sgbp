@@ -1,0 +1,2 @@
+case,reference_runtime_s,block_runtime_s,speedup,reference_score,block_score,score_abs_err,trace_path,negativity_path,refresh_count,basis_dim_max,rtol,atol
+oscillatory_stress,31.804557000054047,2.4191208999836817,13.147154819863937,0.4484421936467823,0.44844729818386453,5.104537082245564e-06,9.103828801926284e-15,1.1102230246290907e-16,240,32,1e-05,1e-07

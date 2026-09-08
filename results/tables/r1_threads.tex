@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+method & blas\_threads & runtime\_s & overall\_score & input\_count & shots & steps \\
+\midrule
+mesolve serial & 16 & 22.371603 & 0.465696 & 36 & 2 & 120 \\
+sparse preasm. & 16 & 4.414109 & 0.465692 & 36 & 2 & 120 \\
+block expm & 16 & 0.924734 & 0.465692 & 36 & 2 & 120 \\
+mesolve serial & 1 & 22.360937 & 0.465696 & 36 & 2 & 120 \\
+sparse preasm. & 1 & 4.440209 & 0.465692 & 36 & 2 & 120 \\
+block expm & 1 & 0.936111 & 0.465692 & 36 & 2 & 120 \\
+\bottomrule
+\end{tabular}
