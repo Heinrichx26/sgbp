@@ -1,0 +1,85 @@
+%% Creator: Inkscape 1.4.4 (dcaf3e7, 2026-05-05), www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'batched_workflow-tex.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \newcommand*\fsize{\dimexpr\f@size pt\relax}%
+  \newcommand*\lineheight[1]{\fontsize{\fsize}{#1\fsize}\selectfont}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{705bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,0.33829787)%
+    \lineheight{1}%
+    \setlength\tabcolsep{0pt}%
+    \put(0,0){\includegraphics[width=\unitlength,page=1]{batched_workflow-tex.pdf}}%
+    \put(0.2606383,0.29893617){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Realization $s$}\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=2]{batched_workflow-tex.pdf}}%
+    \put(0.47234043,0.26170213){\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Time bin $j$}\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=3]{batched_workflow-tex.pdf}}%
+    \put(0.11968085,0.23297872){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Fixed operators\end{tabular}}}}%
+    \put(0.11968085,0.20531915){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}$\mathcal{L}_{\mathrm{diss}},\ \mathcal{L}_{0},\ \mathcal{L}_{n_1},\ \mathcal{L}_{n_2}$\end{tabular}}}}%
+    \put(0.11968085,0.17765957){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}$\mathcal{L}_{\mathrm{re}},\ \mathcal{L}_{\mathrm{im}}$\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=4]{batched_workflow-tex.pdf}}%
+    \put(0.11968085,0.09042553){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Input block\end{tabular}}}}%
+    \put(0.11968085,0.06276596){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}$V_0\in\mathbb{C}^{d_L\times m}$\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=5]{batched_workflow-tex.pdf}}%
+    \put(0.35106383,0.21914894){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Sample $\eta_{1,s},\eta_{2,s}$\end{tabular}}}}%
+    \put(0.35106383,0.19148936){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}form $\mathcal{L}_{\mathrm{base}}^{(s)}$\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=6]{batched_workflow-tex.pdf}}%
+    \put(0.58723404,0.21914894){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Update $\mathcal{L}_{j}^{(s)}$\end{tabular}}}}%
+    \put(0.58723404,0.19148936){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}with $\Omega_{\mathrm{re},j},\ \Omega_{\mathrm{im},j}$\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=7]{batched_workflow-tex.pdf}}%
+    \put(0.58723404,0.10425532){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}$V_{j+1}^{(s)}=e^{\Delta t\,\mathcal{L}_{j}^{(s)}}V_{j}^{(s)}$\end{tabular}}}}%
+    \put(0.58723404,0.07659574){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}block exponential\end{tabular}}}}%
+    \put(0.58723404,0.04893617){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}or Krylov action\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=8]{batched_workflow-tex.pdf}}%
+    \put(0.87978723,0.08085106){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Average blocks\end{tabular}}}}%
+    \put(0.87978723,0.05319149){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}$\bar V_N=\frac{1}{S}\sum_{s}V_N^{(s)}$\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=9]{batched_workflow-tex.pdf}}%
+    \put(0.87978723,0.21914894){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}Fidelity, leakage,\end{tabular}}}}%
+    \put(0.87978723,0.19148936){\makebox(0,0)[t]{\lineheight{1.25}\smash{\begin{tabular}[t]{c}and waveform score\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=10]{batched_workflow-tex.pdf}}%
+  \end{picture}%
+\endgroup%

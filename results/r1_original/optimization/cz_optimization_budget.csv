@@ -1,0 +1,2 @@
+target_gate,block_method,budget_s,reference_best_score,block_best_score,reference_best_fidelity,block_best_fidelity,reference_best_leakage,block_best_leakage,reference_evaluations,block_evaluations
+cz,block_expm,60.0,0.5056381794542877,0.5220927918772696,0.4370399038762703,0.4547780081195783,0.03122390922843004,0.029910034833219374,3,34

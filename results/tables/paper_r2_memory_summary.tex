@@ -1,0 +1,17 @@
+\begin{tabular}{rrrrrrr}
+\toprule
+ & & & \multicolumn{2}{c}{Propagation memory (MiB)} & & RSS increase \\
+\cmidrule(lr){4-5}
+$d_L$ & $m$ & $w$ & Model & Traced peak & Traced/model & (MiB) \\
+\midrule
+81 & 1 & 24 & 0.042 & 0.433 & \textbf{10.3} & 1.39 \\
+81 & 4 & 51 & 0.079 & 0.861 & \textbf{10.9} & 2.32 \\
+81 & 16 & 81 & 0.131 & 1.366 & \textbf{10.4} & 2.83 \\
+81 & 36 & 81 & 0.156 & 1.588 & \textbf{10.2} & 3.17 \\
+\midrule
+256 & 1 & 31 & 0.166 & 1.285 & \textbf{7.8} & 2.36 \\
+256 & 4 & 51 & 0.255 & 1.899 & \textbf{7.4} & 3.69 \\
+256 & 16 & 101 & 0.498 & 3.933 & \textbf{7.9} & 7.62 \\
+256 & 36 & 104 & 0.587 & 4.852 & \textbf{8.3} & 8.93 \\
+\bottomrule
+\end{tabular}

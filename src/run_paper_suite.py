@@ -22,7 +22,6 @@ import qutip as qt
 import scipy
 from scipy.linalg import expm
 from scipy.stats import kendalltau, spearmanr
-from threadpoolctl import threadpool_info
 
 from batched_liouvillian_grader import DispersiveCNOTPulseGraderFast
 from metrics_utils import (
@@ -885,8 +884,7 @@ def run_baseline_ablation(reference_pulse: np.ndarray, target_gate: str = "cnot"
     return pd.DataFrame(rows)
 
 
-def run_error_transport_suite(reference_pulse: np.ndarray) -> Tuple[pd.DataFrame, pd.DataFrame]:
-    n_steps = 120
+def run_error_transport_suite(reference_pulse: np.ndarray, n_steps: int = 120) -> Tuple[pd.DataFrame, pd.DataFrame]:
     pulses = resample_pulse(reference_pulse, n_steps)
     _, fast_grader, _ = build_graders(n_steps, n_shots=1, nq_levels=3)
 
@@ -924,7 +922,7 @@ def run_error_transport_suite(reference_pulse: np.ndarray) -> Tuple[pd.DataFrame
             recycle_basis=prev_basis,
             relative_operator_shift=shift,
         )
-        local_error = float(np.linalg.norm(exact_next - approx_next, ord="fro"))
+        local_error = float(np.linalg.norm(dense_step @ approx_block - approx_next, ord="fro"))
         growth_factor = float(np.linalg.norm(dense_step, ord=2))
         local_errors.append(local_error)
         growth_factors.append(growth_factor)
@@ -1312,6 +1310,8 @@ def run_optimization_suite(
     target_gate: str = "cnot",
     block_method: str = "block_krylov_recycling",
 ) -> Tuple[pd.DataFrame, pd.DataFrame, Dict[str, object]]:
+    from revision_tables import completed_budget_summary
+
     budget_s = 60.0
     reference_history, reference_best, reference_pulse_best = run_budgeted_local_search(
         reference_pulse,
@@ -1328,24 +1328,9 @@ def run_optimization_suite(
         target_gate=target_gate,
     )
     history_df = pd.concat([reference_history, block_history], ignore_index=True)
-    budget_summary = pd.DataFrame(
-        [
-            {
-                "target_gate": target_gate,
-                "block_method": block_method,
-                "budget_s": budget_s,
-                "reference_best_score": float(reference_best["overall_score"]),
-                "block_best_score": float(block_best["overall_score"]),
-                "reference_best_fidelity": float(reference_best["gate_fidelity"]),
-                "block_best_fidelity": float(block_best["gate_fidelity"]),
-                "reference_best_leakage": float(reference_best["leakage"]),
-                "block_best_leakage": float(block_best["leakage"]),
-                "reference_evaluations": int(reference_history["evaluation"].max()),
-                "block_evaluations": int(block_history["evaluation"].max()),
-            }
-        ]
-    )
+    budget_summary = completed_budget_summary(history_df, budget_s, block_method)
     payload = {
+        "selection": "final search state, including any evaluation that crossed the cutoff; see the budget summary for deadline-limited results",
         "reference_best": make_serializable(reference_best),
         "block_best": make_serializable(block_best),
         "reference_best_pulse": reference_pulse_best.tolist(),
@@ -1609,8 +1594,6 @@ def run_regime_map_suite(reference_pulse: np.ndarray) -> pd.DataFrame:
             serial_time = float(serial_metrics["runtime_s"])
             block_expm_time = float(block_expm_metrics["runtime_s"])
             regime_label = "block_expm_better" if block_expm_time < serial_time else "serial_sparse_better"
-            if nq_levels >= 4:
-                regime_label = "controlled_krylov_diagnostics"
             rows.append(
                 {
                     "nq_levels": nq_levels,
@@ -1647,25 +1630,31 @@ def write_summary(
         "",
         "## Suggested paper evidence usage",
         "",
-        "- Use `figures/accuracy_parity.png` for parity and structure diagnostics.",
-        "- Use `figures/baseline_ablation.png` to separate sparse preassembly, block RHS, recycling, and multiprocessing effects.",
-        "- Use `figures/scaling_panels.png` for m/S/N/truncation scaling.",
-        "- Use `figures/near_tie_ranking.png` for high-score ranking stability.",
-        "- Use `figures/optimization_curve.png` for end-to-end wall-time optimization evidence.",
-        "- Use `figures/error_transport.png` with `tables/error_transport_summary.tex` for the local-action error and telescoping bound discussion.",
+        "- `figures/accuracy_parity.pdf` shows parity and the trace diagnostic.",
+        "- `figures/baseline_ablation.pdf` compares sparse preassembly, block actions, recycling, and state-parallel execution.",
+        "- `figures/scaling_panels.pdf` reports timings for configurations that pass the structure and score checks.",
+        "- `figures/near_tie_ranking.pdf` shows the ranking checks.",
+        "- `figures/optimization_curve.pdf` counts evaluations by their completion times within the search budget.",
+        "- `figures/error_transport.pdf` shows the local-action error and quantities used in the telescoping bound.",
     ]
     (results_dir / "summary.md").write_text("\n".join(lines), encoding="utf-8")
 
 
 def snapshot_sha256(paths: Sequence[Path]) -> str:
+    """SHA-256 over existing files; names are repository-relative POSIX paths and CRLF is read as LF."""
     digest = hashlib.sha256()
     for path in sorted(paths):
-        digest.update(str(path.relative_to(ROOT.parent)).encode("utf-8", errors="ignore"))
-        digest.update(path.read_bytes())
+        if not path.exists():
+            continue
+        digest.update(path.relative_to(ROOT.parent).as_posix().encode("utf-8", errors="ignore"))
+        content = path.read_bytes()
+        digest.update(content if path.suffix == ".npy" else content.replace(b"\r\n", b"\n"))
     return digest.hexdigest()
 
 
 def write_manifest(results_dir: Path, fast_grader: DispersiveCNOTPulseGraderFast) -> None:
+    from r2_experiments import revision_environment
+
     tracked_paths = [
         ROOT / "run_paper_suite.py",
         ROOT / "batched_liouvillian_grader.py",
@@ -1673,16 +1662,18 @@ def write_manifest(results_dir: Path, fast_grader: DispersiveCNOTPulseGraderFast
         ROOT / "metrics_utils.py",
         ROOT / "block_krylov.py",
         ROOT / "pulse_library.py",
-        ROOT.parent / "manuscript" / "manuscript.tex",
-        ROOT.parent / "manuscript" / "refs.bib",
+        ROOT / "state_library.py",
+        ROOT / "assets" / "reference_pulse.npy",
     ]
     payload = {
+        "provenance": "main-suite rerun",
         "python": sys.version,
         "platform": platform.platform(),
         "numpy": np.__version__,
         "scipy": scipy.__version__,
         "qutip": qt.__version__,
-        "threadpools": threadpool_info(),
+        "threadpools": [{**item, "user_api": "blas", "num_threads": item["default_num_threads"]}
+                        for item in revision_environment()["blas"]],
         "env_threads": {
             "OMP_NUM_THREADS": os.environ.get("OMP_NUM_THREADS"),
             "OPENBLAS_NUM_THREADS": os.environ.get("OPENBLAS_NUM_THREADS"),
@@ -1692,8 +1683,8 @@ def write_manifest(results_dir: Path, fast_grader: DispersiveCNOTPulseGraderFast
         "cpu_logical": psutil.cpu_count(logical=True),
         "cpu_physical": psutil.cpu_count(logical=False),
         "reference_parallel_workers": psutil.cpu_count(logical=False) or 1,
-        "reference_pulse": str(DEFAULT_PULSE),
-        "results_dir": str(DEFAULT_RESULTS),
+        "reference_pulse": DEFAULT_PULSE.relative_to(ROOT.parent).as_posix(),
+        "results_dir": "results/",
         "random_seeds": {
             "representative_base": 1000,
             "ablation": 2026,
@@ -1721,49 +1712,51 @@ def write_manifest(results_dir: Path, fast_grader: DispersiveCNOTPulseGraderFast
         "memory_measurement": "Peak RSS sampled every 10 ms via psutil over the parent process and recursive child processes.",
         "blas_backend_note": "See threadpools field for detected BLAS/OpenMP backends.",
         "source_snapshot_sha256": snapshot_sha256(tracked_paths),
+        "source_snapshot_files": sorted(path.relative_to(ROOT.parent).as_posix() for path in tracked_paths if path.exists()),
     }
     dump_json(results_dir / "manifest.json", payload)
 
 
 def write_artifact_map(results_dir: Path) -> None:
-    rows = [
-        ("fig:accuracy_parity", "figures/accuracy_parity.png", "data/accuracy_suite.csv", "src/run_paper_suite.py"),
-        ("fig:baseline_ablation", "figures/baseline_ablation.png", "data/baseline_ablation.csv", "src/run_paper_suite.py"),
-        ("fig:error_transport", "figures/error_transport.png", "data/error_transport_local.csv", "src/run_paper_suite.py"),
-        ("fig:scaling_panels", "figures/scaling_panels.png", "data/m_scaling.csv;data/s_scaling.csv;data/n_scaling.csv;data/truncation_scaling.csv", "src/run_paper_suite.py"),
-        ("fig:near_tie", "figures/near_tie_ranking.png", "data/near_tie_suite.csv", "src/run_paper_suite.py"),
-        ("fig:optimization_curve", "figures/optimization_curve.png", "data/optimization_history.csv", "src/run_paper_suite.py"),
-        ("fig:param_sensitivity", "figures/parameter_sensitivity.png", "data/parameter_sensitivity.csv", "src/run_paper_suite.py"),
-        ("fig:regime_map", "figures/regime_map.png", "data/regime_map.csv", "src/run_paper_suite.py"),
-        ("fig:cz_accuracy", "figures/cz_accuracy_parity.png", "data/cz_accuracy_suite.csv", "src/run_paper_suite.py"),
-        ("fig:cz_ablation", "figures/cz_baseline_ablation.png", "data/cz_ablation.csv", "src/run_paper_suite.py"),
-        ("fig:cz_near_tie", "figures/cz_near_tie_ranking.png", "data/cz_near_tie_suite.csv", "src/run_paper_suite.py"),
-        ("fig:cz_optimization", "figures/cz_optimization_curve.png", "data/cz_optimization_history.csv", "src/run_paper_suite.py"),
-        ("tab:accuracy_suite", "tables/paper_accuracy_summary.tex", "data/accuracy_suite.csv", "src/run_paper_suite.py"),
-        ("tab:statewise_detail", "tables/paper_statewise_summary.tex", "data/statewise_summary.csv", "src/run_paper_suite.py"),
-        ("tab:ablation_summary", "tables/paper_ablation_summary.tex", "data/baseline_ablation.csv", "src/run_paper_suite.py"),
-        ("tab:error_transport", "tables/paper_error_transport_summary.tex", "data/error_transport_summary.csv", "src/run_paper_suite.py"),
-        ("tab:near_tie_summary", "tables/paper_near_tie_summary.tex", "data/near_tie_summary.csv", "src/run_paper_suite.py"),
-        ("tab:objective_sensitivity", "tables/paper_objective_sensitivity.tex", "data/objective_sensitivity.csv", "src/run_paper_suite.py"),
-        ("tab:ranking_margin", "tables/paper_ranking_margin.tex", "data/ranking_margin.csv", "src/run_paper_suite.py"),
-        ("tab:optimization_budget_grid", "tables/paper_optimization_budget_grid.tex", "data/optimization_budget_grid_summary.csv", "src/run_paper_suite.py"),
-        ("tab:param_sensitivity", "tables/paper_parameter_sensitivity.tex", "data/parameter_sensitivity.csv", "src/run_paper_suite.py"),
-        ("tab:cz_accuracy", "tables/paper_cz_accuracy_summary.tex", "data/cz_accuracy_suite.csv", "src/run_paper_suite.py"),
-        ("tab:cz_transfer", "tables/paper_cz_transfer_summary.tex", "data/cz_accuracy_suite.csv;data/cz_ablation_compact.csv;data/cz_near_tie_summary.csv;data/cz_objective_sensitivity.csv;data/cz_ranking_margin.csv;data/cz_optimization_budget.csv", "src/run_paper_suite.py"),
-        ("tab:cz_near_tie", "tables/paper_cz_near_tie_summary.tex", "data/cz_near_tie_summary.csv", "src/run_paper_suite.py"),
-        ("tab:cz_optimization", "tables/paper_cz_optimization_budget_summary.tex", "data/cz_optimization_budget.csv", "src/run_paper_suite.py"),
-    ]
-    artifact_df = pd.DataFrame(rows, columns=["artifact_id", "output", "source_data", "script"])
-    artifact_df.to_csv(results_dir / "artifact_map.csv", index=False)
-    markdown_lines = [
-        "| artifact_id | output | source_data | script |",
-        "| --- | --- | --- | --- |",
-    ]
-    for _, row in artifact_df.iterrows():
-        markdown_lines.append(
-            f"| {row['artifact_id']} | {row['output']} | {row['source_data']} | {row['script']} |"
+    from artifact_map import write_artifact_map as write_checked_map
+
+    missing = write_checked_map(results_dir)
+    if missing:
+        print(
+            "Artifact map deferred until the revision panels exist; missing: " + ", ".join(missing),
+            flush=True,
         )
-    (results_dir / "artifact_map.md").write_text("\n".join(markdown_lines), encoding="utf-8")
+
+
+def run_smoke() -> None:
+    """Short end-to-end check of the reference and block evaluators before any full run."""
+    smoke_dir = ensure_dir(DEFAULT_RESULTS / "smoke")
+    pulse = resample_pulse(load_reference_pulse(DEFAULT_PULSE), 40)
+    ref_grader, fast_grader, _ = build_graders(n_steps=40, n_shots=1, nq_levels=3)
+    reference_metrics, _ = evaluate_reference_with_memory(ref_grader, pulse, n_shots=1, seed=7)
+    fast_metrics, _ = evaluate_batched_with_memory(
+        fast_grader,
+        pulse,
+        n_shots=1,
+        seed=7,
+        method="block_krylov_recycling",
+    )
+    diff = metric_differences(reference_metrics, fast_metrics, KEY_METRICS)
+    payload = {
+        "reference": reference_metrics,
+        "block_krylov_recycling": fast_metrics,
+        "diff": diff,
+    }
+    dump_json(smoke_dir / "smoke_metrics.json", make_serializable(payload))
+    score_err = float(diff["overall_score_abs_err"])
+    passed = bool(np.isfinite(score_err) and score_err < 1.0e-4)
+    print(
+        f"Smoke run {'passed' if passed else 'failed'}: overall-score difference {score_err:.2e} "
+        f"(threshold 1e-4). Results written to {smoke_dir}",
+        flush=True,
+    )
+    if not passed:
+        raise SystemExit(1)
 
 
 def write_paper_tables(
@@ -1933,33 +1926,33 @@ def write_paper_tables(
 
 
 def run_paper() -> None:
+    from paper_figures import build_figures
+    from r2_experiments import write_environment_record
+    from revision_tables import build_all as build_compact_tables
+
     results_dir = ensure_dir(DEFAULT_RESULTS)
     data_dir = ensure_dir(results_dir / "data")
-    fig_dir = ensure_dir(results_dir / "figures")
     table_dir = ensure_dir(results_dir / "tables")
 
     reference_pulse = load_reference_pulse(DEFAULT_PULSE)
     cz_pulse, cz_seed_payload = build_gate_seed_pulse(reference_pulse, "cz")
     dump_json(data_dir / "cz_seed_payload.json", make_serializable(cz_seed_payload))
 
-    accuracy_df, accuracy_detail = run_accuracy_suite(reference_pulse, target_gate="cnot", batched_method="block_expm")
+    accuracy_df, accuracy_detail = run_accuracy_suite(reference_pulse, target_gate="cnot", batched_method="block_expm", use_parallel_reference=False)
     save_table(accuracy_df, data_dir / "accuracy_suite.csv", table_dir / "accuracy_suite.tex")
     dump_json(data_dir / "accuracy_suite.json", make_serializable(accuracy_detail))
-    plot_accuracy(accuracy_df, fig_dir / "accuracy_parity.png")
 
-    statewise_df, statewise_summary_df = run_statewise_detail_suite(reference_pulse, target_gate="cnot", batched_method="block_expm")
+    statewise_df, statewise_summary_df = run_statewise_detail_suite(reference_pulse, target_gate="cnot", batched_method="block_expm", use_parallel_reference=False)
     save_table(statewise_df, data_dir / "statewise_detail.csv", table_dir / "statewise_detail.tex")
     save_table(statewise_summary_df, data_dir / "statewise_summary.csv", table_dir / "statewise_summary.tex")
-    plot_statewise(statewise_df, fig_dir / "statewise_detail.png")
 
     ablation_df = run_baseline_ablation(reference_pulse, target_gate="cnot")
     save_table(ablation_df, data_dir / "baseline_ablation.csv", table_dir / "baseline_ablation.tex")
-    plot_ablation(ablation_df, fig_dir / "baseline_ablation.png")
 
     error_local_df, error_summary_df = run_error_transport_suite(reference_pulse)
     save_table(error_local_df, data_dir / "error_transport_local.csv", table_dir / "error_transport_local.tex")
     save_table(error_summary_df, data_dir / "error_transport_summary.csv", table_dir / "error_transport_summary.tex")
-    plot_error_transport(error_local_df, fig_dir / "error_transport.png")
+    write_environment_record("error_transport", settings={"n_q": 3, "N": 120, "S": 1, "inputs": 36, "detuning_seed": 909})
 
     m_df = run_m_scaling(reference_pulse)
     save_table(m_df, data_dir / "m_scaling.csv", table_dir / "m_scaling.tex")
@@ -1972,15 +1965,13 @@ def run_paper() -> None:
 
     trunc_df = run_truncation_scaling(reference_pulse)
     save_table(trunc_df, data_dir / "truncation_scaling.csv", table_dir / "truncation_scaling.tex")
-    plot_scaling_panels(m_df, s_df, n_df, trunc_df, fig_dir / "scaling_panels.png")
 
     scenario_df = run_scenario_suite(reference_pulse)
     save_table(scenario_df, data_dir / "scenario_suite.csv", table_dir / "scenario_suite.tex")
 
-    near_tie_df, near_tie_summary_df = run_near_tie_suite(reference_pulse, target_gate="cnot", batched_method="block_expm")
+    near_tie_df, near_tie_summary_df = run_near_tie_suite(reference_pulse, target_gate="cnot", batched_method="block_krylov_recycling", use_parallel_reference=False)
     save_table(near_tie_df, data_dir / "near_tie_suite.csv", table_dir / "near_tie_suite.tex")
     save_table(near_tie_summary_df, data_dir / "near_tie_summary.csv", table_dir / "near_tie_summary.tex")
-    plot_near_tie(near_tie_df, fig_dir / "near_tie_ranking.png")
 
     objective_sensitivity_df = run_objective_sensitivity_suite(near_tie_df)
     save_table(objective_sensitivity_df, data_dir / "objective_sensitivity.csv", table_dir / "objective_sensitivity.tex")
@@ -1996,7 +1987,6 @@ def run_paper() -> None:
     save_table(optimization_history_df, data_dir / "optimization_history.csv", table_dir / "optimization_history.tex")
     save_table(optimization_budget_df, data_dir / "optimization_budget.csv", table_dir / "optimization_budget.tex")
     dump_json(data_dir / "optimization_payload.json", make_serializable(optimization_payload))
-    plot_optimization(optimization_history_df, fig_dir / "optimization_curve.png")
 
     optimization_grid_raw_df, optimization_grid_summary_df = run_optimization_budget_grid(
         reference_pulse,
@@ -2008,25 +1998,25 @@ def run_paper() -> None:
 
     parameter_sensitivity_df = run_parameter_sensitivity_suite(reference_pulse, cz_pulse)
     save_table(parameter_sensitivity_df, data_dir / "parameter_sensitivity.csv", table_dir / "parameter_sensitivity.tex")
-    plot_parameter_sensitivity(parameter_sensitivity_df, fig_dir / "parameter_sensitivity.png")
 
     regime_map_df = run_regime_map_suite(reference_pulse)
     save_table(regime_map_df, data_dir / "regime_map.csv", table_dir / "regime_map.tex")
-    plot_regime_map(regime_map_df, fig_dir / "regime_map.png")
 
-    cz_accuracy_df, cz_accuracy_detail = run_accuracy_suite(cz_pulse, target_gate="cz", batched_method="block_expm")
+    cz_accuracy_df, cz_accuracy_detail = run_accuracy_suite(cz_pulse, target_gate="cz", batched_method="block_expm", use_parallel_reference=False)
     save_table(cz_accuracy_df, data_dir / "cz_accuracy_suite.csv", table_dir / "cz_accuracy_suite.tex")
     dump_json(data_dir / "cz_accuracy_suite.json", make_serializable(cz_accuracy_detail))
-    plot_accuracy(cz_accuracy_df, fig_dir / "cz_accuracy_parity.png")
 
     cz_ablation_df = run_baseline_ablation(cz_pulse, target_gate="cz")
     save_table(cz_ablation_df, data_dir / "cz_ablation.csv", table_dir / "cz_ablation.tex")
-    plot_ablation(cz_ablation_df, fig_dir / "cz_baseline_ablation.png")
+    cz_ablation_compact = cz_ablation_df.loc[cz_ablation_df.method.isin((
+        "reference_mesolve_serial", "sparse_serial_preassembled", "block_expm", "block_krylov_recycling"
+    )), ["method", "method_label", "runtime_s", "peak_rss_mb", "overall_score", "score_abs_err", "speedup_vs_serial"]].copy()
+    cz_ablation_compact.insert(0, "target_gate", "cz")
+    save_table(cz_ablation_compact, data_dir / "cz_ablation_compact.csv", table_dir / "cz_ablation_compact.tex")
 
-    cz_near_tie_df, cz_near_tie_summary_df = run_near_tie_suite(cz_pulse, target_gate="cz", batched_method="block_expm")
+    cz_near_tie_df, cz_near_tie_summary_df = run_near_tie_suite(cz_pulse, target_gate="cz", batched_method="block_expm", n_shots=2, candidate_count=8, use_parallel_reference=False)
     save_table(cz_near_tie_df, data_dir / "cz_near_tie_suite.csv", table_dir / "cz_near_tie_suite.tex")
     save_table(cz_near_tie_summary_df, data_dir / "cz_near_tie_summary.csv", table_dir / "cz_near_tie_summary.tex")
-    plot_near_tie(cz_near_tie_df, fig_dir / "cz_near_tie_ranking.png")
 
     cz_objective_sensitivity_df = run_objective_sensitivity_suite(cz_near_tie_df)
     save_table(cz_objective_sensitivity_df, data_dir / "cz_objective_sensitivity.csv", table_dir / "cz_objective_sensitivity.tex")
@@ -2042,12 +2032,10 @@ def run_paper() -> None:
     save_table(cz_optimization_history_df, data_dir / "cz_optimization_history.csv", table_dir / "cz_optimization_history.tex")
     save_table(cz_optimization_budget_df, data_dir / "cz_optimization_budget.csv", table_dir / "cz_optimization_budget.tex")
     dump_json(data_dir / "cz_optimization_payload.json", make_serializable(cz_optimization_payload))
-    plot_optimization(cz_optimization_history_df, fig_dir / "cz_optimization_curve.png")
 
     write_summary(results_dir, accuracy_df, ablation_df, near_tie_summary_df, error_summary_df, optimization_budget_df)
     _, fast_for_manifest, _ = build_graders(n_steps=120, n_shots=1, nq_levels=3)
     write_manifest(results_dir, fast_for_manifest)
-    write_artifact_map(results_dir)
     write_paper_tables(
         results_dir,
         accuracy_df,
@@ -2061,16 +2049,20 @@ def run_paper() -> None:
         optimization_grid_summary_df,
         parameter_sensitivity_df,
         cz_accuracy_df,
-        cz_ablation_df,
+        cz_ablation_compact,
         cz_near_tie_summary_df,
         cz_objective_sensitivity_df,
         cz_ranking_margin_df,
         cz_optimization_budget_df,
     )
+    build_compact_tables(results_dir)
+    build_figures(results_dir)
     print(f"Paper run completed. Results written to {results_dir}")
 
 
 def run_nq4_probe() -> None:
+    from revision_tables import write_probe_table
+
     results_dir = ensure_dir(DEFAULT_RESULTS)
     data_dir = ensure_dir(results_dir / "data")
     table_dir = ensure_dir(results_dir / "tables")
@@ -2079,36 +2071,13 @@ def run_nq4_probe() -> None:
     probe_df = run_nq4_rmax_probe(reference_pulse)
     save_table(probe_df, data_dir / "nq4_rmax_probe.csv", table_dir / "nq4_rmax_probe.tex")
 
-    paper_probe = probe_df[
-        [
-            "path",
-            "rmax",
-            "runtime_s",
-            "score_abs_err_vs_expm",
-            "trace_deviation_path",
-            "negativity_path",
-            "structure_refresh_count",
-        ]
-    ].rename(
-        columns={
-            "path": "Path",
-            "rmax": "$r_{\\max}$",
-            "runtime_s": "Time (s)",
-            "score_abs_err_vs_expm": "Abs. err.",
-            "trace_deviation_path": "Trace",
-            "negativity_path": "Neg.",
-            "structure_refresh_count": "Refresh",
-        }
-    )
-    paper_probe["$r_{\\max}$"] = paper_probe["$r_{\\max}$"].map(lambda x: "--" if pd.isna(x) else f"{int(x)}")
-    (table_dir / "paper_nq4_rmax_probe.tex").write_text(
-        paper_probe.to_latex(index=False, float_format=lambda x: f"{x:.6g}"),
-        encoding="utf-8",
-    )
+    write_probe_table(probe_df, table_dir)
     print(f"nq=4 parameter probe completed. Results written to {results_dir}")
 
 
 def run_optimization_grid_mode() -> None:
+    from revision_tables import write_optimization_grid
+
     results_dir = ensure_dir(DEFAULT_RESULTS)
     data_dir = ensure_dir(results_dir / "data")
     table_dir = ensure_dir(results_dir / "tables")
@@ -2120,22 +2089,43 @@ def run_optimization_grid_mode() -> None:
     )
     save_table(raw_df, data_dir / "optimization_budget_grid_raw.csv", table_dir / "optimization_budget_grid_raw.tex")
     save_table(summary_df, data_dir / "optimization_budget_grid_summary.csv", table_dir / "optimization_budget_grid_summary.tex")
-    (table_dir / "paper_optimization_budget_grid.tex").write_text(
-        format_optimization_budget_grid_for_paper(summary_df).to_latex(index=False, escape=True),
-        encoding="utf-8",
-    )
+    write_optimization_grid(summary_df, table_dir)
     print(f"Optimization-grid run completed. Results written to {results_dir}")
+
+
+def run_error_transport_mode() -> None:
+    from paper_figures import build_figures
+    from r2_experiments import write_environment_record
+    from revision_tables import write_transport_table
+
+    pulse = load_reference_pulse(DEFAULT_PULSE)
+    local, summary = run_error_transport_suite(pulse)
+    values = summary.iloc[0]
+    if not 0 < values["final_block_error"] <= values["telescoping_bound"] < 1e-10:
+        raise ValueError("Error transport check failed for the reference pulse")
+    data = ensure_dir(DEFAULT_RESULTS / "data")
+    tables = ensure_dir(DEFAULT_RESULTS / "tables")
+    save_table(local, data / "error_transport_local.csv", tables / "error_transport_local.tex")
+    save_table(summary, data / "error_transport_summary.csv", tables / "error_transport_summary.tex")
+    write_environment_record("error_transport", settings={"n_q": 3, "N": 120, "S": 1, "inputs": 36, "detuning_seed": 909})
+    write_transport_table(summary, tables)
+    build_figures(DEFAULT_RESULTS, names=("error_transport",))
+    print(summary.to_string(index=False), flush=True)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the block Krylov paper benchmark suite.")
-    parser.add_argument("--mode", choices=["paper", "nq4-probe", "optimization-grid"], default="paper")
+    parser.add_argument("--mode", choices=["smoke", "paper", "nq4-probe", "optimization-grid", "error-transport"], default="paper")
     args = parser.parse_args()
 
-    if args.mode == "nq4-probe":
+    if args.mode == "smoke":
+        run_smoke()
+    elif args.mode == "nq4-probe":
         run_nq4_probe()
     elif args.mode == "optimization-grid":
         run_optimization_grid_mode()
+    elif args.mode == "error-transport":
+        run_error_transport_mode()
     else:
         run_paper()
 

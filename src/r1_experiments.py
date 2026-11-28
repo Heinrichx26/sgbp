@@ -7,6 +7,7 @@ recomputing unrelated figures.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import time
 from pathlib import Path
@@ -24,7 +25,8 @@ from run_paper_suite import peak_rss_mb_from
 
 
 ROOT = Path(__file__).resolve().parent
-RESULTS = Path(os.environ.get("JCP_RESULTS_DIR", str(ROOT.parent / "evidence" / "results"))).resolve()
+RESULTS = Path(os.environ.get("JCP_RESULTS_DIR", str(ROOT.parent / "results"))).resolve()
+BLAS_ENV_KEYS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS")
 
 
 def _ensure_dirs() -> tuple[Path, Path]:
@@ -243,18 +245,42 @@ def main() -> None:
         choices=["noise", "s32", "guard", "memory", "threads"],
         required=True,
     )
+    parser.add_argument(
+        "--blas-threads",
+        type=int,
+        default=16,
+        help="BLAS thread count for the noise, s32, and guard modes (memory pins 1; threads runs 16 and 1).",
+    )
     args = parser.parse_args()
     data, tables = _ensure_dirs()
-    frame = {
+    runner = {
         "noise": run_noise,
         "s32": run_s32,
         "guard": run_guard,
         "memory": run_memory,
         "threads": run_threads,
-    }[args.mode]()
+    }[args.mode]
+    if args.mode in ("noise", "s32", "guard"):
+        for key in BLAS_ENV_KEYS:
+            os.environ[key] = str(args.blas_threads)
+        with threadpool_limits(limits=args.blas_threads, user_api="blas"):
+            frame = runner()
+        frame["blas_threads"] = args.blas_threads
+    else:
+        frame = runner()
     out = data / f"r1_{args.mode}.csv"
     frame.to_csv(out, index=False)
     frame.to_latex(tables / f"r1_{args.mode}.tex", index=False, escape=True)
+    if args.mode == "threads":
+        from r2_experiments import MAIN_SOURCE_FILES, revision_environment, source_snapshot
+
+        runtime_record = revision_environment()
+        runtime_record["source_snapshot"] = source_snapshot(ROOT, (*MAIN_SOURCE_FILES, "r1_experiments.py"))
+        (data / "r1_threads_environment.json").write_text(json.dumps(runtime_record, indent=2), encoding="utf-8")
+    elif args.mode in ("noise", "s32"):
+        from r2_experiments import write_environment_record
+
+        write_environment_record(f"r1_{args.mode}", settings={"blas_threads": args.blas_threads})
     print(out)
 
 

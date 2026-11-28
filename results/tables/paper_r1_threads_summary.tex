@@ -1,9 +1,11 @@
 \begin{tabular}{lrrrrr}
 \toprule
-Method & 16-thr.\ (s) & 1-thr.\ (s) & 16-thr.\ vs mesolve & 1-thr.\ vs mesolve & vs preasm.\ (1 thr.) \\
+ & \multicolumn{2}{c}{Wall time (s)} & \multicolumn{2}{c}{Speedup at 16 threads} & Speedup at 1 thread \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-6}
+Method & 16 threads & 1 thread & vs \texttt{mesolve} & vs sparse & vs sparse \\
 \midrule
-mesolve serial & 22.37 & 22.36 & 1 & 1 & 0.20 \\
-sparse preasm. & 4.414 & 4.440 & 5.07 & 5.04 & 1 \\
-block expm & \textbf{0.925} & \textbf{0.936} & \textbf{24.19} & \textbf{23.89} & \textbf{4.74} \\
+Serial \texttt{mesolve} & 22.34 & 22.37 & 1 & 0.19 & 0.20 \\
+Preassembled sparse & 4.323 & 4.428 & 5.17 & 1 & 1 \\
+Block exponential & \textbf{0.914} & \textbf{0.921} & \textbf{24.46} & \textbf{4.73} & \textbf{4.81} \\
 \bottomrule
 \end{tabular}

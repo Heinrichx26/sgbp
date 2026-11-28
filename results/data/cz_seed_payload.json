@@ -1,0 +1,9 @@
+{
+  "target_gate": "cz",
+  "seed_method": "short_block_expm_local_search",
+  "seed_budget_s": 12.0,
+  "evaluations": 8,
+  "best_score": 0.490283035916316,
+  "best_gate_fidelity": 0.4061007377902909,
+  "best_leakage": 0.028166902515174088
+}

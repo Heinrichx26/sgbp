@@ -297,6 +297,8 @@ class DispersiveCNOTPulseGraderFast:
             "trace_deviation_max": 0.0,
             "negativity_max": 0.0,
             "structure_refresh_count": 0,
+            "structure_refresh_steps": [],
+            "bin_actions_total": 0,
             "krylov_basis_dim_mean": 0.0,
             "krylov_basis_dim_max": 0,
             "krylov_embedded_error_max": 0.0,
@@ -392,11 +394,15 @@ class DispersiveCNOTPulseGraderFast:
                 basis = self.krylov._truncate_basis(q_refresh)
                 if run_info is not None:
                     run_info["structure_refresh_count"] = int(run_info["structure_refresh_count"]) + 1
+                    run_info["structure_refresh_steps"].append(int(step))
+            if run_info is not None:
+                run_info["bin_actions_total"] = int(run_info["bin_actions_total"]) + 1
 
-            local_cache[step] = basis
-            local_coeffs[step] = coeffs
-            prev_basis = basis
-            prev_coeffs = coeffs
+            if use_recycling:
+                local_cache[step] = basis
+                local_coeffs[step] = coeffs
+                prev_basis = basis
+                prev_coeffs = coeffs
 
             if run_info is not None:
                 run_info["krylov_basis_dim_mean"] = float(run_info["krylov_basis_dim_mean"]) + stats.basis_dim

@@ -1,13 +1,13 @@
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{lrrrrr}
 \toprule
-Method & Time (s) & Speedup & RSS (MB) & Abs. err. & Mean basis & Recycle \\
+Method & Time (s) & vs \texttt{mesolve} & vs sparse & RSS (MiB) & Score error \\
 \midrule
-mesolve serial & 39.1649 & 1 & 200.988 & 0 & 0 & 0 \\
-mesolve mp (8) & 13.7468 & 2.84902 & 1769.28 & 0 & 0 & 0 \\
-sparse fresh & 8.73972 & 4.48125 & \textbf{201.715} & 3.76904e-06 & 0 & 0 \\
-sparse preasm. & 8.00396 & 4.89319 & 204.102 & 3.76904e-06 & 0 & 0 \\
-block expm & \textbf{1.60471} & \textbf{24.4062} & 204.453 & 3.76904e-06 & 0 & 0 \\
-block Krylov & 5.47749 & 7.15016 & 214.801 & 3.76904e-06 & 80.6167 & 0 \\
-block Krylov + recycle & 5.7449 & 6.81733 & 215.348 & \textbf{3.76903e-06} & 80.6958 & \textbf{0.995833} \\
+Serial \texttt{mesolve} & 39.16 & 1 & 0.20 & 201.0 & 0 \\
+Parallel \texttt{mesolve} & 13.75 & 2.85 & 0.58 & 1769.3 & 0 \\
+Fresh sparse & 8.74 & 4.48 & 0.92 & 201.7 & $3.77\times10^{-6}$ \\
+Preassembled sparse & 8.00 & 4.89 & 1 & 204.1 & $3.77\times10^{-6}$ \\
+Block exponential & \textbf{1.60} & \textbf{24.41} & \textbf{4.99} & 204.5 & $3.77\times10^{-6}$ \\
+Block Krylov & 5.48 & 7.15 & 1.46 & 214.8 & $3.77\times10^{-6}$ \\
+Recycled block Krylov & 5.74 & 6.82 & 1.39 & 215.3 & $3.77\times10^{-6}$ \\
 \bottomrule
 \end{tabular}

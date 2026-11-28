@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Study roadmap" id="main">
+    <mxGraphModel grid="1" gridSize="10" guides="1" page="1" pageScale="1" pageWidth="790" pageHeight="346">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h0" value="Workload" vertex="1" parent="1" style="text;html=0;align=center;fontFamily=Arial;fontSize=16;fontStyle=1;fontColor=#24364B;strokeColor=none;fillColor=none;">
+          <mxGeometry x="15" y="8" width="240" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c0r0" value="Input-state ensemble" vertex="1" parent="1" style="rounded=1;arcSize=10;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#24364B;strokeColor=#24364B;strokeWidth=1.6;fillColor=#FFFFFF;spacing=4;">
+          <mxGeometry x="15" y="44" width="240" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c0r1" value="Detuning realizations&#10;and time bins" vertex="1" parent="1" style="rounded=1;arcSize=10;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#24364B;strokeColor=#24364B;strokeWidth=1.6;fillColor=#FFFFFF;spacing=4;">
+          <mxGeometry x="15" y="120" width="240" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c0r2" value="Repeated statewise&#10;propagation" vertex="1" parent="1" style="rounded=1;arcSize=10;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#24364B;strokeColor=#24364B;strokeWidth=1.6;fillColor=#FFFFFF;spacing=4;">
+          <mxGeometry x="15" y="196" width="240" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="h1" value="Propagation" vertex="1" parent="1" style="text;html=0;align=center;fontFamily=Arial;fontSize=16;fontStyle=1;fontColor=#315C8C;strokeColor=none;fillColor=none;">
+          <mxGeometry x="275" y="8" width="240" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c1r0" value="Affine Liouvillian&#10;assembly" vertex="1" parent="1" style="rounded=1;arcSize=10;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#24364B;strokeColor=#315C8C;strokeWidth=1.6;fillColor=#FFFFFF;spacing=4;">
+          <mxGeometry x="275" y="44" width="240" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c1r1" value="Block exponential&#10;action" vertex="1" parent="1" style="rounded=1;arcSize=10;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#24364B;strokeColor=#315C8C;strokeWidth=1.6;fillColor=#FFFFFF;spacing=4;">
+          <mxGeometry x="275" y="120" width="240" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c1r2" value="Krylov action with&#10;recycling and guard" vertex="1" parent="1" style="rounded=1;arcSize=10;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#24364B;strokeColor=#315C8C;strokeWidth=1.6;fillColor=#FFFFFF;spacing=4;">
+          <mxGeometry x="275" y="196" width="240" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" value="Assessment" vertex="1" parent="1" style="text;html=0;align=center;fontFamily=Arial;fontSize=16;fontStyle=1;fontColor=#24675D;strokeColor=none;fillColor=none;">
+          <mxGeometry x="535" y="8" width="240" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c2r0" value="Local error and&#10;structure diagnostics" vertex="1" parent="1" style="rounded=1;arcSize=10;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#24364B;strokeColor=#24675D;strokeWidth=1.6;fillColor=#FFFFFF;spacing=4;">
+          <mxGeometry x="535" y="44" width="240" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c2r1" value="Runtime and memory&#10;across workloads" vertex="1" parent="1" style="rounded=1;arcSize=10;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#24364B;strokeColor=#24675D;strokeWidth=1.6;fillColor=#FFFFFF;spacing=4;">
+          <mxGeometry x="535" y="120" width="240" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c2r2" value="Score agreement and&#10;waveform ranking" vertex="1" parent="1" style="rounded=1;arcSize=10;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#24364B;strokeColor=#24675D;strokeWidth=1.6;fillColor=#FFFFFF;spacing=4;">
+          <mxGeometry x="535" y="196" width="240" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-1" edge="1" parent="1" source="c0r0" target="c1r0" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-2" edge="1" parent="1" source="c1r0" target="c2r0" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-3" edge="1" parent="1" source="c0r1" target="c1r1" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-4" edge="1" parent="1" source="c1r1" target="c2r1" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-5" edge="1" parent="1" source="c0r2" target="c1r2" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-6" edge="1" parent="1" source="c1r2" target="c2r2" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-7" edge="1" parent="1" source="c0r0" target="c0r1" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-8" edge="1" parent="1" source="c0r1" target="c0r2" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-9" edge="1" parent="1" source="c1r0" target="c1r1" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-10" edge="1" parent="1" source="c1r1" target="c1r2" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-11" edge="1" parent="1" source="c2r0" target="c2r1" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-12" edge="1" parent="1" source="c2r1" target="c2r2" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="out" value="Ensemble evaluation of candidate gate waveforms" vertex="1" parent="1" style="rounded=1;arcSize=10;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#24364B;strokeColor=#24675D;strokeWidth=1.6;fillColor=#F2F8F5;spacing=4;">
+          <mxGeometry x="144" y="277" width="502" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-13" edge="1" parent="1" source="c1r2" target="out" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,370 @@
+{
+  "description": "Provenance for the main suite and revision panels, including the corrected local-action probe.",
+  "generated_utc": "2026-11-28T15:29:59Z",
+  "stack_A_main_suite": {
+    "python": "3.10.10",
+    "numpy": "2.2.6",
+    "scipy": "1.13.1",
+    "qutip": "5.2.1",
+    "blas": [
+      {
+        "owner": "numpy",
+        "internal_api": "openblas",
+        "version": "0.3.29",
+        "num_threads": 16
+      },
+      {
+        "owner": "scipy",
+        "internal_api": "openblas",
+        "version": "0.3.27",
+        "num_threads": 16
+      }
+    ],
+    "cpu_logical": 16,
+    "cpu_physical": 8,
+    "platform": "Windows-10-10.0.26100-SP0",
+    "recorded_source_snapshot_sha256": "f57ccdf3925e68ff5b9782ef2b1396fc0fbfd26d8bfdacf11c86fb2dd0d1de1b",
+    "provenance": "archived main suite"
+  },
+  "stack_B_thread_panel": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "qutip": "5.3.0",
+    "pandas": "2.3.3",
+    "psutil": "7.2.2",
+    "blas": [
+      {
+        "owner": "numpy",
+        "internal_api": "openblas",
+        "version": "0.3.31.188.0",
+        "default_num_threads": 1,
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "owner": "scipy",
+        "internal_api": "openblas",
+        "version": "0.3.30",
+        "default_num_threads": 1,
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "owner": "other",
+        "internal_api": "openblas",
+        "version": "0.3.31",
+        "default_num_threads": 1,
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      }
+    ],
+    "host": {
+      "platform": "Windows-10-10.0.26300-SP0",
+      "machine": "AMD64",
+      "cpu_logical": 32,
+      "cpu_physical": 24,
+      "memory_gb": 95.8
+    }
+  },
+  "panel_runtime_records": {
+    "error_transport": {
+      "python": "3.11.9",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "blas": [
+        {
+          "owner": "numpy",
+          "internal_api": "openblas",
+          "version": "0.3.31.188.0",
+          "default_num_threads": 16,
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        },
+        {
+          "owner": "scipy",
+          "internal_api": "openblas",
+          "version": "0.3.30",
+          "default_num_threads": 16,
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        },
+        {
+          "owner": "other",
+          "internal_api": "openblas",
+          "version": "0.3.31",
+          "default_num_threads": 16,
+          "threading_layer": "pthreads",
+          "architecture": "Haswell"
+        }
+      ],
+      "host": {
+        "platform": "Windows-10-10.0.26300-SP0",
+        "machine": "AMD64",
+        "cpu_logical": 32,
+        "cpu_physical": 24,
+        "memory_gb": 95.8
+      },
+      "source_snapshot": {
+        "sha256": "722af094d622b3769038e2383fc89319761f86204d2675eeafc3b1377c2691fe",
+        "files": {
+          "assets/reference_pulse.npy": "b6c1c94a86ccc75fd830f3e3b31caf4cb38be6eee6ab8786e69fe49704980c30",
+          "batched_liouvillian_grader.py": "84c1a47199e2396da05d4a6c50a568d32d7211b0ef4f31f9bce9bb6775c974a4",
+          "block_krylov.py": "a42594f3c3c5a87c73b0019a0c58939956980af3c31741785ea1d4fb61b316c5",
+          "metrics_utils.py": "9078597906cec09a4f635af4dc5254f1c05576d3db491bafad3fd34ea7e4ad3e",
+          "pulse_library.py": "48d6afe92961cfed03acc4552b699886f2eecd0e45955ae1bdb9f282a9556f4b",
+          "reference_cnot_grader.py": "6857a4844daa05bd75f5aead8bb781785ef9016015514ec81d898d1a9650d1de",
+          "run_paper_suite.py": "f8a092bce6e8bca19cfd7a6e9017a3b49014e5949bb9956f43e4b69153bc2ab0",
+          "state_library.py": "337ceca983e8dd571db8c5b8c727ab3d99db64abe7eafa10a73cfe1207f6ae46"
+        }
+      },
+      "settings": {
+        "n_q": 3,
+        "N": 120,
+        "S": 1,
+        "inputs": 36,
+        "detuning_seed": 909,
+        "blas_threads": 16
+      }
+    }
+  },
+  "environment_note": "The original manifest records a project-level hash. The public source subset is hashed separately here. Table 8 captures its own runtime and code record. The supplied noise, S=32, guard, width-probe, and memory records used the same package versions as the thread panel. Their reproduction source is the current package. Per-panel records are added on rerun.",
+  "main_suite_tables": "Propagation evidence for Figures 3, 4, and 6\u201311 and Tables 2, 4, 7, and 10\u201316. Figure 7 applies the structure and score checks. Tables 12 and 15 count evaluations by completion time.",
+  "source_snapshot_r2": {
+    "sha256": "35cdf934429a6775f73c9ccc468174f3b83de0c4556d41a5399d1c697468c66e",
+    "files": {
+      "artifact_map.py": "097fe7bb04396195c7eff9125145752b3d372c684419ef169294062c8592f1f6",
+      "assets/reference_pulse.npy": "b6c1c94a86ccc75fd830f3e3b31caf4cb38be6eee6ab8786e69fe49704980c30",
+      "batched_liouvillian_grader.py": "84c1a47199e2396da05d4a6c50a568d32d7211b0ef4f31f9bce9bb6775c974a4",
+      "block_krylov.py": "a42594f3c3c5a87c73b0019a0c58939956980af3c31741785ea1d4fb61b316c5",
+      "build_diagrams.py": "e95a6d99c3a5c7643de006781831ed8990a2fac1bab4ba2b133d38f8ea2784b5",
+      "check_figure_layout.py": "6f7975d3e4d197eccdb281558478a7ca15bf0e043c8e5c46663cd469a718980d",
+      "export_diagrams.py": "c24468f7207a8b7054cfe77c04eac6d150182069219942367aecb5fd5d8c9e84",
+      "metrics_utils.py": "9078597906cec09a4f635af4dc5254f1c05576d3db491bafad3fd34ea7e4ad3e",
+      "paper_figures.py": "5ba2b0c5c145579f016fe33c2462007940fd003b4a8f8d0123338af2b9fd93d5",
+      "pulse_library.py": "48d6afe92961cfed03acc4552b699886f2eecd0e45955ae1bdb9f282a9556f4b",
+      "r1_experiments.py": "cdda03c5724230fa3f227823238b4efe8c6ad571edb6bb51f3b5eca815c9685c",
+      "r2_experiments.py": "3be5c9133522da915b0b6e31c16a4afc8a283d3620e851b0f789af499009d83c",
+      "reference_cnot_grader.py": "6857a4844daa05bd75f5aead8bb781785ef9016015514ec81d898d1a9650d1de",
+      "revision_tables.py": "f86f3f6e5aa93fae6167f8c27f7efaac9596fd99a598ff655604002a9fbce474",
+      "rmax_mechanism_probe.py": "8fc30cf965ae272a4f22e420dbf9fc67491244fe2d91a34cabb0cd516ef7c0f1",
+      "run_all.py": "8975b1aae7af7793c747de7afd860c9ef5f1303c394e9847ed9ceea917c71fb5",
+      "run_paper_suite.py": "51bfad36b13c7dc85cff132fbc4faaa10927d6b9aa93ab63247f087636079b99",
+      "state_library.py": "337ceca983e8dd571db8c5b8c727ab3d99db64abe7eafa10a73cfe1207f6ae46"
+    }
+  },
+  "source_snapshot_r1": {
+    "commit": "7dd4535bd4c6aeef2074923ba74cbd3bd870e2c1",
+    "sha256": "a8dc5d73873b5f9900fb9c7b4810b9defbe473de2ebedad356b4314313ef1471",
+    "files": {
+      "assets/reference_pulse.npy": "b6c1c94a86ccc75fd830f3e3b31caf4cb38be6eee6ab8786e69fe49704980c30",
+      "batched_liouvillian_grader.py": "d55c61a25b12b80f466dc9be10c071e614796186efef925d7ac386c136c9effc",
+      "block_krylov.py": "a42594f3c3c5a87c73b0019a0c58939956980af3c31741785ea1d4fb61b316c5",
+      "metrics_utils.py": "9078597906cec09a4f635af4dc5254f1c05576d3db491bafad3fd34ea7e4ad3e",
+      "pulse_library.py": "48d6afe92961cfed03acc4552b699886f2eecd0e45955ae1bdb9f282a9556f4b",
+      "r1_experiments.py": "910bf555bce650d23190df3b23003dd87326c167255c48ceb882f86b88dec7d2",
+      "reference_cnot_grader.py": "6857a4844daa05bd75f5aead8bb781785ef9016015514ec81d898d1a9650d1de",
+      "run_all.py": "2c5a4cd06c373eb8e632c68d8d1b7d382ac84a4dd63448ab45aff9d30acc73c8",
+      "run_paper_suite.py": "e8db9cb196f69d9b66335a988cfd2c17eefaa4203111a2721331feff64ab5a12",
+      "state_library.py": "337ceca983e8dd571db8c5b8c727ab3d99db64abe7eafa10a73cfe1207f6ae46"
+    }
+  },
+  "source_snapshot_main_suite": {
+    "commit": "9d0626889a0b8485c000d33e19693b42843b0e03",
+    "sha256": "ce46d37e251a0817acc3a05993a0060ef3fe0409b63e6abc00ddff63841af1f4",
+    "files": {
+      "assets/reference_pulse.npy": "b6c1c94a86ccc75fd830f3e3b31caf4cb38be6eee6ab8786e69fe49704980c30",
+      "batched_liouvillian_grader.py": "d55c61a25b12b80f466dc9be10c071e614796186efef925d7ac386c136c9effc",
+      "block_krylov.py": "a42594f3c3c5a87c73b0019a0c58939956980af3c31741785ea1d4fb61b316c5",
+      "metrics_utils.py": "9078597906cec09a4f635af4dc5254f1c05576d3db491bafad3fd34ea7e4ad3e",
+      "pulse_library.py": "48d6afe92961cfed03acc4552b699886f2eecd0e45955ae1bdb9f282a9556f4b",
+      "reference_cnot_grader.py": "6857a4844daa05bd75f5aead8bb781785ef9016015514ec81d898d1a9650d1de",
+      "run_paper_suite.py": "6cd46e4bc98427e2a424740db9cefdc365e98d7210a7486cf385e6cea3b41e7a",
+      "state_library.py": "337ceca983e8dd571db8c5b8c727ab3d99db64abe7eafa10a73cfe1207f6ae46"
+    }
+  },
+  "threads_run_source_snapshot": {
+    "sha256": "1791df7eed085e322683fde73907c3aa13b3ad235e6557f384efff2a399a284f",
+    "files": {
+      "assets/reference_pulse.npy": "b6c1c94a86ccc75fd830f3e3b31caf4cb38be6eee6ab8786e69fe49704980c30",
+      "batched_liouvillian_grader.py": "84c1a47199e2396da05d4a6c50a568d32d7211b0ef4f31f9bce9bb6775c974a4",
+      "block_krylov.py": "a42594f3c3c5a87c73b0019a0c58939956980af3c31741785ea1d4fb61b316c5",
+      "metrics_utils.py": "9078597906cec09a4f635af4dc5254f1c05576d3db491bafad3fd34ea7e4ad3e",
+      "pulse_library.py": "48d6afe92961cfed03acc4552b699886f2eecd0e45955ae1bdb9f282a9556f4b",
+      "r1_experiments.py": "9968db581630f9978a08894e7198b536c2e94c5207b028e199a466dec2996e76",
+      "reference_cnot_grader.py": "6857a4844daa05bd75f5aead8bb781785ef9016015514ec81d898d1a9650d1de",
+      "run_paper_suite.py": "36bd976a8b5588d07e370aa6607bc41bd0bd7006193bb9b612c96644adccabee",
+      "state_library.py": "337ceca983e8dd571db8c5b8c727ab3d99db64abe7eafa10a73cfe1207f6ae46"
+    }
+  },
+  "source_hash_rule": "Text files use LF, and the pulse array is hashed byte for byte. The aggregate hashes sorted UTF-8 lines '<file SHA-256>  <path relative to src/>\\n'.",
+  "panels": {
+    "error_transport": {
+      "table": 5,
+      "figure": 5,
+      "script": "src/run_paper_suite.py --mode error-transport",
+      "settings": {
+        "n_q": 3,
+        "N": 120,
+        "S": 1,
+        "inputs": 36,
+        "detuning_seed": 909
+      },
+      "history": "The local defect uses the same computed input for both actions. The published revision was rerun at 16 BLAS threads."
+    },
+    "r1_noise": {
+      "table": 3,
+      "script": "src/r1_experiments.py --mode noise --blas-threads 16",
+      "reproduction_source": "source_snapshot_r2",
+      "settings": {
+        "n_q": 3,
+        "N": 120,
+        "S": 2,
+        "inputs": 36,
+        "sigma_detune_MHz": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      },
+      "blas_threads": "pinned to 16",
+      "execution": "single process, cases run sequentially",
+      "history": "first run in R1 at the library default of 24 threads; repeated in R2 with 16 pinned threads, identical scores"
+    },
+    "r1_s32": {
+      "table": 9,
+      "script": "src/r1_experiments.py --mode s32 --blas-threads 16",
+      "reproduction_source": "source_snapshot_r2",
+      "settings": {
+        "n_q": 3,
+        "N": 120,
+        "S": 32,
+        "inputs": 36,
+        "waveform_families": 6,
+        "detuning_seeds_in_csv_order": [
+          7100,
+          7101,
+          7102,
+          7103,
+          7104,
+          7105
+        ]
+      },
+      "blas_threads": "pinned to 16",
+      "execution": "single process, families run sequentially",
+      "history": "The original runs selected one family per process, each using seed 7100. The sequential run uses the family-indexed seeds above and pins 16 threads."
+    },
+    "r1_threads": {
+      "table": 8,
+      "script": "src/r1_experiments.py --mode threads",
+      "source": "threads_run_source_snapshot",
+      "settings": {
+        "n_q": 3,
+        "N": 120,
+        "S": 2,
+        "inputs": 36
+      },
+      "blas_threads": "pinned to 16 and to 1",
+      "history": "R1 used the corresponding runner in source_snapshot_r1. Table 8 reports the new rerun with exact software metadata captured alongside it.",
+      "execution": "single process, methods run sequentially"
+    },
+    "r2_guard": {
+      "table": 6,
+      "script": "src/r2_experiments.py --mode guard",
+      "reproduction_source": "source_snapshot_r2",
+      "settings": {
+        "stress": {
+          "n_steps": 120,
+          "shots": 2,
+          "rmax": 24,
+          "rtol": 1e-05,
+          "atol": 1e-07,
+          "seed": 7200
+        },
+        "reference": {
+          "n_steps": 60,
+          "shots": 1,
+          "width": 16,
+          "state_seed": 17031,
+          "seed": 17001,
+          "rmax_values": [
+            64,
+            72,
+            80
+          ]
+        }
+      },
+      "blas_threads": "pinned to 16",
+      "execution": "single process, cases run sequentially",
+      "baseline": "serial mesolve on the same pulse, bins, realizations, and input states",
+      "supersedes": "r1_guard (stress row only)"
+    },
+    "rmax_mechanism_probe": {
+      "table": 6,
+      "script": "src/rmax_mechanism_probe.py",
+      "reproduction_source": "source_snapshot_r2",
+      "settings": {
+        "reference": {
+          "n_steps": 60,
+          "shots": 1,
+          "width": 16,
+          "state_seed": 17031,
+          "seed": 17001,
+          "rmax_values": [
+            64,
+            72,
+            80,
+            96,
+            128
+          ]
+        }
+      },
+      "blas_threads": "pinned to 16",
+      "records": "per-pulse totals of Krylov step halvings, accepted segments, block matrix-vector products, and bins whose error estimate did not meet the tolerance"
+    },
+    "r2_memory": {
+      "table": 1,
+      "script": "src/r2_experiments.py --mode memory",
+      "reproduction_source": "source_snapshot_r2",
+      "settings": {
+        "n_steps": 60,
+        "shots": 1,
+        "nq_levels": [
+          3,
+          4
+        ],
+        "widths": [
+          1,
+          4,
+          16,
+          36
+        ],
+        "seed": 7300,
+        "method": "block_krylov"
+      },
+      "blas_threads": "pinned to 1",
+      "measurement": "fresh process per point; only the propagation call is measured; RSS increment over the pre-propagation RSS sampled every 1 ms; tracemalloc peak in a second fresh process",
+      "model": "16 bytes x (nnz of one step Liouvillian + d_L m + d_L w), where w is the maximum reported basis width.",
+      "memory_units": "MiB (2^20 bytes)",
+      "supersedes": "r1_memory"
+    }
+  },
+  "outputs": {
+    "data/r1_noise.csv": "f4dce944001cc477e7264225a477082a98c7c49a2b69f5d3ceb3e356e7f8f92b",
+    "data/r1_s32.csv": "f27114f644d93bf04f8be9a085da9e4d6702a3c8f0f76261c3ba919a527ad9db",
+    "data/r1_threads.csv": "14ea5bf735f7040f8366f3f1914138ee3979b7f1c3b5a989fc859a9216dcdac5",
+    "data/r1_threads_environment.json": "22fa7dda5ee5091cd472c24969aeb50897012c383dda11efbb1c37100f1c66e8",
+    "data/r2_guard.csv": "050145d2b6144b863ee424524d94e3950626a5247dbe19a3dc15d5efd7bb8d4d",
+    "data/r2_guard_refresh_steps.json": "077c0862e708a24143fd0c20ba48de83e2bd78328fb118c8aa32d4cf3ec00e57",
+    "data/rmax_mechanism_probe.csv": "20515c57f73ac6b6dc457e6df001f8572b7600b9a22da310480b8e226ed2a710",
+    "data/r2_memory.csv": "99a561b2df8b9041896aceb1fa2b4471ae757277f2886e1ab5a804cb83e8a531",
+    "data/error_transport_local.csv": "914a64fd364f6b04ec0b4adf3e449e681c5f86f820b330ddf218b6e646a3497c",
+    "data/error_transport_summary.csv": "89e8871691404a0c5906148479e12dd57301718e5c96b3d7a0a30eb62f45ae59",
+    "data/error_transport_environment.json": "2b00731109f8bbf06ed34de4ef3433684c59f2d98ff5fb2913f873f46c0e62ca"
+  }
+}

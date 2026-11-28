@@ -1,0 +1,55 @@
+{
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "qutip": "5.3.0",
+  "pandas": "2.3.3",
+  "psutil": "7.2.2",
+  "blas": [
+    {
+      "owner": "numpy",
+      "internal_api": "openblas",
+      "version": "0.3.31.188.0",
+      "default_num_threads": 1,
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "owner": "scipy",
+      "internal_api": "openblas",
+      "version": "0.3.30",
+      "default_num_threads": 1,
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "owner": "other",
+      "internal_api": "openblas",
+      "version": "0.3.31",
+      "default_num_threads": 1,
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "host": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "cpu_logical": 32,
+    "cpu_physical": 24,
+    "memory_gb": 95.8
+  },
+  "source_snapshot": {
+    "sha256": "1791df7eed085e322683fde73907c3aa13b3ad235e6557f384efff2a399a284f",
+    "files": {
+      "assets/reference_pulse.npy": "b6c1c94a86ccc75fd830f3e3b31caf4cb38be6eee6ab8786e69fe49704980c30",
+      "batched_liouvillian_grader.py": "84c1a47199e2396da05d4a6c50a568d32d7211b0ef4f31f9bce9bb6775c974a4",
+      "block_krylov.py": "a42594f3c3c5a87c73b0019a0c58939956980af3c31741785ea1d4fb61b316c5",
+      "metrics_utils.py": "9078597906cec09a4f635af4dc5254f1c05576d3db491bafad3fd34ea7e4ad3e",
+      "pulse_library.py": "48d6afe92961cfed03acc4552b699886f2eecd0e45955ae1bdb9f282a9556f4b",
+      "r1_experiments.py": "9968db581630f9978a08894e7198b536c2e94c5207b028e199a466dec2996e76",
+      "reference_cnot_grader.py": "6857a4844daa05bd75f5aead8bb781785ef9016015514ec81d898d1a9650d1de",
+      "run_paper_suite.py": "36bd976a8b5588d07e370aa6607bc41bd0bd7006193bb9b612c96644adccabee",
+      "state_library.py": "337ceca983e8dd571db8c5b8c727ab3d99db64abe7eafa10a73cfe1207f6ae46"
+    }
+  }
+}

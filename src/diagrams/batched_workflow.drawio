@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Block propagation workflow" id="main">
+    <mxGraphModel grid="1" gridSize="10" guides="1" page="1" pageScale="1" pageWidth="940" pageHeight="318">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="realizations" value="" vertex="1" parent="1" style="rounded=1;arcSize=4;dashed=1;dashPattern=5 4;strokeColor=#24364B;strokeWidth=1.3;fillColor=none;">
+          <mxGeometry x="230" y="10" width="470" height="298" as="geometry" />
+        </mxCell>
+        <mxCell id="bins" value="" vertex="1" parent="1" style="rounded=1;arcSize=4;dashed=1;dashPattern=5 4;strokeColor=#24675D;strokeWidth=1.3;fillColor=none;">
+          <mxGeometry x="430" y="45" width="255" height="253" as="geometry" />
+        </mxCell>
+        <mxCell id="rtitle" value="Realization $s$" vertex="1" parent="1" style="text;html=0;align=left;fontFamily=Arial;fontSize=16;fontStyle=1;fontColor=#24364B;strokeColor=none;fillColor=none;">
+          <mxGeometry x="243" y="15" width="150" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="btitle" value="Time bin $j$" vertex="1" parent="1" style="text;html=0;align=left;fontFamily=Arial;fontSize=16;fontStyle=1;fontColor=#24675D;strokeColor=none;fillColor=none;">
+          <mxGeometry x="442" y="50" width="150" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fixed" value="Fixed operators&#10;$\mathcal{L}_{\mathrm{diss}},\ \mathcal{L}_{0},\ \mathcal{L}_{n_1},\ \mathcal{L}_{n_2}$&#10;$\mathcal{L}_{\mathrm{re}},\ \mathcal{L}_{\mathrm{im}}$" vertex="1" parent="1" style="rounded=1;arcSize=10;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#24364B;strokeColor=#315C8C;strokeWidth=1.6;fillColor=#F3F7FC;spacing=4;">
+          <mxGeometry x="10" y="66" width="205" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="inputs" value="Input block&#10;$V_0\in\mathbb{C}^{d_L\times m}$" vertex="1" parent="1" style="rounded=1;arcSize=10;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#24364B;strokeColor=#315C8C;strokeWidth=1.6;fillColor=#F3F7FC;spacing=4;">
+          <mxGeometry x="10" y="201" width="205" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sample" value="Sample $\eta_{1,s},\eta_{2,s}$&#10;form $\mathcal{L}_{\mathrm{base}}^{(s)}$" vertex="1" parent="1" style="rounded=1;arcSize=10;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#24364B;strokeColor=#315C8C;strokeWidth=1.6;fillColor=#FFFFFF;spacing=4;">
+          <mxGeometry x="245" y="80" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="update" value="Update $\mathcal{L}_{j}^{(s)}$&#10;with $\Omega_{\mathrm{re},j},\ \Omega_{\mathrm{im},j}$" vertex="1" parent="1" style="rounded=1;arcSize=10;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#24364B;strokeColor=#24675D;strokeWidth=1.6;fillColor=#FFFFFF;spacing=4;">
+          <mxGeometry x="447" y="80" width="210" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="propagate" value="$V_{j+1}^{(s)}=e^{\Delta t\,\mathcal{L}_{j}^{(s)}}V_{j}^{(s)}$&#10;block exponential&#10;or Krylov action" vertex="1" parent="1" style="rounded=1;arcSize=10;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#24364B;strokeColor=#24675D;strokeWidth=1.6;fillColor=#FFFFFF;spacing=4;">
+          <mxGeometry x="447" y="186" width="210" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="average" value="Average blocks&#10;$\bar V_N=\frac{1}{S}\sum_{s}V_N^{(s)}$" vertex="1" parent="1" style="rounded=1;arcSize=10;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#24364B;strokeColor=#24675D;strokeWidth=1.6;fillColor=#F2F8F5;spacing=4;">
+          <mxGeometry x="722" y="210" width="210" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="score" value="Fidelity, leakage,&#10;and waveform score" vertex="1" parent="1" style="rounded=1;arcSize=10;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#24364B;strokeColor=#24675D;strokeWidth=1.6;fillColor=#F2F8F5;spacing=4;">
+          <mxGeometry x="722" y="80" width="210" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-1" edge="1" parent="1" source="fixed" target="sample" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-2" edge="1" parent="1" source="sample" target="update" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-3" edge="1" parent="1" source="update" target="propagate" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-4" edge="1" parent="1" source="inputs" target="propagate" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-5" edge="1" parent="1" source="propagate" target="update" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=1;exitY=0.22;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="672" y="208" />
+              <mxPoint x="672" y="115" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-6" edge="1" parent="1" source="propagate" target="average" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=1;exitY=0.59;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-7" edge="1" parent="1" source="average" target="score" style="endArrow=block;endFill=1;endSize=7;strokeWidth=1.6;strokeColor=#24364B;exitX=0.5;exitY=0;entryX=0.5;entryY=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
