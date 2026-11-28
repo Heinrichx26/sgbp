@@ -380,6 +380,7 @@ SOURCE_FILES = (
     "build_diagrams.py",
     "export_diagrams.py",
     "rmax_mechanism_probe.py",
+    "r2_memory_breakdown.py",
     "check_figure_layout.py",
     "assets/reference_pulse.npy",
 )
@@ -591,10 +592,15 @@ def write_manifest() -> Path:
                            "model": "16 bytes x (nnz of one step Liouvillian + d_L m + d_L w), where w is the maximum reported basis width.",
                            "memory_units": "MiB (2^20 bytes)",
                            "supersedes": "r1_memory"},
+            "r2_memory_breakdown": {"table": 1, "script": "src/r2_memory_breakdown.py --mode full", "reproduction_source": "source_snapshot_r2",
+                                    "settings": {**MEMORY_GRID, "nq_levels": list(MEMORY_GRID["nq_levels"]), "widths": list(MEMORY_GRID["widths"])},
+                                    "blas_threads": f"pinned to {MEMORY_THREADS}",
+                                    "measurement": "fresh process per point; tracemalloc peak inside the leaf Krylov kernels with a snapshot of live blocks, "
+                                    "grouped by the allocating source line into generator, basis, projection and exponential, state block, and other"},
         },
         "outputs": {},
     }
-    for name in ("r1_noise.csv", "r1_s32.csv", "r1_threads.csv", "r1_threads_environment.json", "r2_guard.csv", "r2_guard_refresh_steps.json", "rmax_mechanism_probe.csv", "r2_memory.csv",
+    for name in ("r1_noise.csv", "r1_s32.csv", "r1_threads.csv", "r1_threads_environment.json", "r2_guard.csv", "r2_guard_refresh_steps.json", "rmax_mechanism_probe.csv", "r2_memory.csv", "r2_memory_breakdown.csv",
                  "error_transport_local.csv", "error_transport_summary.csv", "error_transport_environment.json",
                  *(f"{tag}_environment.json" for tag in ("r1_noise", "r1_s32", "r2_guard", "r2_memory"))):
         path = events_dir / name

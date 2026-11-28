@@ -13,6 +13,7 @@ extra:cz_ablation,figures/cz_baseline_ablation.pdf;figures/cz_baseline_ablation.
 extra:cz_ranking,figures/cz_near_tie_ranking.pdf;figures/cz_near_tie_ranking.svg,data/cz_near_tie_suite.csv,src/paper_figures.py --figure cz_near_tie_ranking
 extra:cz_search,figures/cz_optimization_curve.pdf;figures/cz_optimization_curve.svg,data/cz_optimization_history.csv,src/paper_figures.py --figure cz_optimization_curve
 tab:r1_memory,tables/paper_r2_memory_summary.tex,data/r2_memory.csv,src/r2_experiments.py --mode memory; src/revision_tables.py
+text:memory_breakdown,data/r2_memory_breakdown.csv,data/r2_memory_breakdown.csv,src/r2_memory_breakdown.py --mode full
 tab:accuracy_suite,tables/paper_accuracy_summary.tex,data/accuracy_suite.csv,src/revision_tables.py
 tab:r1_noise,tables/paper_r1_noise_summary.tex,data/r1_noise.csv,src/r1_experiments.py --mode noise; src/revision_tables.py
 tab:statewise_detail,tables/paper_statewise_summary.tex,data/statewise_summary.csv,src/revision_tables.py

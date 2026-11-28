@@ -38,6 +38,7 @@ def full() -> None:
         run("r1_experiments.py", "--mode", mode)
     for mode in ("guard", "memory"):
         run("r2_experiments.py", "--mode", mode)
+    run("r2_memory_breakdown.py", "--mode", "full")
     run("rmax_mechanism_probe.py")
     run("revision_tables.py")
     run("r2_experiments.py", "--mode", "manifest")

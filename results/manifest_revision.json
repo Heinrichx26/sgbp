@@ -1,6 +1,6 @@
 {
   "description": "Provenance for the main suite and revision panels, including the corrected local-action probe.",
-  "generated_utc": "2026-11-28T15:29:59Z",
+  "generated_utc": "2026-11-28T16:21:57Z",
   "stack_A_main_suite": {
     "python": "3.10.10",
     "numpy": "2.2.6",
@@ -134,9 +134,9 @@
   "environment_note": "The original manifest records a project-level hash. The public source subset is hashed separately here. Table 8 captures its own runtime and code record. The supplied noise, S=32, guard, width-probe, and memory records used the same package versions as the thread panel. Their reproduction source is the current package. Per-panel records are added on rerun.",
   "main_suite_tables": "Propagation evidence for Figures 3, 4, and 6\u201311 and Tables 2, 4, 7, and 10\u201316. Figure 7 applies the structure and score checks. Tables 12 and 15 count evaluations by completion time.",
   "source_snapshot_r2": {
-    "sha256": "35cdf934429a6775f73c9ccc468174f3b83de0c4556d41a5399d1c697468c66e",
+    "sha256": "4b013f0b07841e05dba62a6f2381906d787c17d382092421e72ca170e20ae47a",
     "files": {
-      "artifact_map.py": "097fe7bb04396195c7eff9125145752b3d372c684419ef169294062c8592f1f6",
+      "artifact_map.py": "8c957d870b6da6947b232fe6672b7dd174f2aa3271530f5db39ef4a4c6fddbe7",
       "assets/reference_pulse.npy": "b6c1c94a86ccc75fd830f3e3b31caf4cb38be6eee6ab8786e69fe49704980c30",
       "batched_liouvillian_grader.py": "84c1a47199e2396da05d4a6c50a568d32d7211b0ef4f31f9bce9bb6775c974a4",
       "block_krylov.py": "a42594f3c3c5a87c73b0019a0c58939956980af3c31741785ea1d4fb61b316c5",
@@ -144,14 +144,15 @@
       "check_figure_layout.py": "6f7975d3e4d197eccdb281558478a7ca15bf0e043c8e5c46663cd469a718980d",
       "export_diagrams.py": "c24468f7207a8b7054cfe77c04eac6d150182069219942367aecb5fd5d8c9e84",
       "metrics_utils.py": "9078597906cec09a4f635af4dc5254f1c05576d3db491bafad3fd34ea7e4ad3e",
-      "paper_figures.py": "5ba2b0c5c145579f016fe33c2462007940fd003b4a8f8d0123338af2b9fd93d5",
+      "paper_figures.py": "52ecefbb5db2e97474f7222de54b96b18fcbd930d60acf0ee73a3a12bf2b7e63",
       "pulse_library.py": "48d6afe92961cfed03acc4552b699886f2eecd0e45955ae1bdb9f282a9556f4b",
       "r1_experiments.py": "cdda03c5724230fa3f227823238b4efe8c6ad571edb6bb51f3b5eca815c9685c",
-      "r2_experiments.py": "3be5c9133522da915b0b6e31c16a4afc8a283d3620e851b0f789af499009d83c",
+      "r2_experiments.py": "5ddbabb55cdc748d78ef4c03b466ccdef0ee18e00b0735332c8e73ff4bca3c33",
+      "r2_memory_breakdown.py": "3128faf0a02ae56e4f39686da6c6418e1507db56d2a7a7e0c123d982640d15ea",
       "reference_cnot_grader.py": "6857a4844daa05bd75f5aead8bb781785ef9016015514ec81d898d1a9650d1de",
       "revision_tables.py": "f86f3f6e5aa93fae6167f8c27f7efaac9596fd99a598ff655604002a9fbce474",
       "rmax_mechanism_probe.py": "8fc30cf965ae272a4f22e420dbf9fc67491244fe2d91a34cabb0cd516ef7c0f1",
-      "run_all.py": "8975b1aae7af7793c747de7afd860c9ef5f1303c394e9847ed9ceea917c71fb5",
+      "run_all.py": "6f57200be02dc5f6ef1cfad4eaf9d71ab43d5a3337571cd16523c7c2aba07833",
       "run_paper_suite.py": "51bfad36b13c7dc85cff132fbc4faaa10927d6b9aa93ab63247f087636079b99",
       "state_library.py": "337ceca983e8dd571db8c5b8c727ab3d99db64abe7eafa10a73cfe1207f6ae46"
     }
@@ -352,6 +353,29 @@
       "model": "16 bytes x (nnz of one step Liouvillian + d_L m + d_L w), where w is the maximum reported basis width.",
       "memory_units": "MiB (2^20 bytes)",
       "supersedes": "r1_memory"
+    },
+    "r2_memory_breakdown": {
+      "table": 1,
+      "script": "src/r2_memory_breakdown.py --mode full",
+      "reproduction_source": "source_snapshot_r2",
+      "settings": {
+        "n_steps": 60,
+        "shots": 1,
+        "nq_levels": [
+          3,
+          4
+        ],
+        "widths": [
+          1,
+          4,
+          16,
+          36
+        ],
+        "seed": 7300,
+        "method": "block_krylov"
+      },
+      "blas_threads": "pinned to 1",
+      "measurement": "fresh process per point; tracemalloc peak inside the leaf Krylov kernels with a snapshot of live blocks, grouped by the allocating source line into generator, basis, projection and exponential, state block, and other"
     }
   },
   "outputs": {
@@ -363,6 +387,7 @@
     "data/r2_guard_refresh_steps.json": "077c0862e708a24143fd0c20ba48de83e2bd78328fb118c8aa32d4cf3ec00e57",
     "data/rmax_mechanism_probe.csv": "20515c57f73ac6b6dc457e6df001f8572b7600b9a22da310480b8e226ed2a710",
     "data/r2_memory.csv": "99a561b2df8b9041896aceb1fa2b4471ae757277f2886e1ab5a804cb83e8a531",
+    "data/r2_memory_breakdown.csv": "d6ed83b4e8d8e76f785dc8ab6f92bcda8d09f0376ad9da1a0051d603f0593935",
     "data/error_transport_local.csv": "914a64fd364f6b04ec0b4adf3e449e681c5f86f820b330ddf218b6e646a3497c",
     "data/error_transport_summary.csv": "89e8871691404a0c5906148479e12dd57301718e5c96b3d7a0a30eb62f45ae59",
     "data/error_transport_environment.json": "2b00731109f8bbf06ed34de4ef3433684c59f2d98ff5fb2913f873f46c0e62ca"

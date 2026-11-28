@@ -43,10 +43,11 @@ python src/r1_experiments.py --mode s32 --blas-threads 16
 python src/r1_experiments.py --mode threads
 python src/r2_experiments.py --mode guard
 python src/r2_experiments.py --mode memory
+python src/r2_memory_breakdown.py --mode full
 python src/rmax_mechanism_probe.py
 ```
 
-The `s32` panel uses 120 bins, 32 realizations, six waveform families, and 36 inputs. The width-threshold probe records step halvings, block matrix-vector products, and unconverged bins on the reference pulse. The thread comparison runs with one and 16 Basic Linear Algebra Subprograms (BLAS) threads. The allocation probes use one BLAS thread in separate processes. The guard and noise benchmarks use 16 BLAS threads. The supplied local-action data also used 16 threads. Set `OPENBLAS_NUM_THREADS` before launching that command to match the recorded limit.
+The `s32` panel uses 120 bins, 32 realizations, six waveform families, and 36 inputs. The width-threshold probe records step halvings, block matrix-vector products, and unconverged bins on the reference pulse. The thread comparison runs with one and 16 Basic Linear Algebra Subprograms (BLAS) threads. The allocation probes use one BLAS thread in separate processes. The allocation breakdown assigns each traced peak to the basis, projection and exponential, generator, and state-block arrays. The guard and noise benchmarks use 16 BLAS threads. The supplied local-action data also used 16 threads. Set `OPENBLAS_NUM_THREADS` before launching that command to match the recorded limit.
 
 ## Provenance
 

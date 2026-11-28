@@ -50,6 +50,7 @@ ARTIFACTS: Tuple[Tuple[str, str, str, str], ...] = (
     figure("extra:cz_ranking", "cz_near_tie_ranking", "cz_near_tie_suite"),
     figure("extra:cz_search", "cz_optimization_curve", "cz_optimization_history"),
     ("tab:r1_memory", "tables/paper_r2_memory_summary.tex", "data/r2_memory.csv", f"src/r2_experiments.py --mode memory; {TABLES}"),
+    ("text:memory_breakdown", "data/r2_memory_breakdown.csv", "data/r2_memory_breakdown.csv", "src/r2_memory_breakdown.py --mode full"),
     ("tab:accuracy_suite", "tables/paper_accuracy_summary.tex", "data/accuracy_suite.csv", TABLES),
     ("tab:r1_noise", "tables/paper_r1_noise_summary.tex", "data/r1_noise.csv", f"src/r1_experiments.py --mode noise; {TABLES}"),
     ("tab:statewise_detail", "tables/paper_statewise_summary.tex", "data/statewise_summary.csv", TABLES),
